@@ -1,0 +1,27 @@
+Windows Registry Editor Version 5.00
+
+; 1. 核心禁用策略：禁止自动更新检查
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU]
+"NoAutoUpdate"=dword:00000001
+"AUOptions"=dword:00000002
+"SetDisableUXWUAccess"=dword:00000001
+
+; 2. 锁定目标版本：防止系统自动升级到 Windows 11 或更高的 Build
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate]
+"TargetReleaseVersion"=dword:00000001
+"TargetReleaseVersionInfo"="22H2"
+"ProductVersion"="Windows 10"
+
+; 3. 设置虚假更新服务器：让系统连接到一个不存在的地址（即使后台服务启动了也搜不到更新）
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate]
+"WUServer"="http://127.0.0.1"
+"WUStatusServer"="http://127.0.0.1"
+"DoNotConnectToWindowsUpdateInternetLocations"=dword:00000001
+
+; 4. 禁用 Windows Update 医疗服务（防止服务自动修复）
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\WaaSMedicSvc]
+"Start"=dword:00000004
+
+; 5. 禁用更新编排服务
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\UsoSvc]
+"Start"=dword:00000004
